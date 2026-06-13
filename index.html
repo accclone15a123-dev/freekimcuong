@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Kim Cương FF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f13;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at top, #2b1b10 0%, #0f0f13 60%);
+            padding: 20px;
+        }
+
+        .giveaway-container {
+            background: rgba(30, 30, 35, 0.85);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 0 20px rgba(255, 153, 0, 0.15);
+            text-align: center;
+            z-index: 1;
+        }
+
+        .header-title {
+            color: #ffaa00;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+        }
+
+        .subtitle {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .label-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            color: #dddddd;
+        }
+
+        .game-name-display {
+            font-size: 13px;
+            color: #00ffcc;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+        }
+
+        .game-name-display.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #1a1a20;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus {
+            border-color: #ffaa00;
+            box-shadow: 0 0 8px rgba(255, 170, 0, 0.3);
+        }
+
+        /* Ẩn nút mũi tên tăng giảm số */
+        .input-group input[type=number]::-webkit-inner-spin-button, 
+        .input-group input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        .input-group input[type=number] { -moz-appearance: textfield; }
+
+        .btn-claim {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ff7b00, #ffaa00);
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 123, 0, 0.4);
+        }
+
+        .btn-claim:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 123, 0, 0.6);
+        }
+
+       /* Khung chứa lịch sử nhận quà - Đã sửa lỗi lệch và cắt chữ */
+.live-claims-box {
+    margin-top: 25px;
+    background: rgba(15, 15, 20, 0.6);
+    border-radius: 8px;
+    padding: 0 15px; /* Bỏ padding trên/dưới để không vỡ font, chỉ giữ padding trái/phải */
+    border: 1px solid #222;
+    overflow: hidden;
+    height: 40px; /* Tăng lên 40px giúp các ký tự tiếng Việt có dấu hiển thị thoải mái */
+    position: relative;
+}
+
+.ticker-wrapper {
+    position: absolute;
+    width: 100%;
+    left: 0; /* Đảm bảo căn giữa chuẩn */
+    animation: tickerSlide 6s infinite ease-in-out;
+}
+
+.ticker-item {
+    font-size: 13px;
+    color: #ffcc00;
+    height: 40px; /* Khớp tuyệt đối với chiều cao 40px của khung ngoài */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.ticker-item span { color: #00ffcc; margin: 0 5px; font-weight: bold;}
+
+/* Cập nhật lại bước nhảy animation theo mốc 40px */
+@keyframes tickerSlide {
+    0%, 20% { transform: translateY(0); }
+    25%, 45% { transform: translateY(-40px); }
+    50%, 70% { transform: translateY(-80px); }
+    75%, 95% { transform: translateY(-120px); }
+    100% { transform: translateY(0); }
+}
+
+        /* Hộp thoại Popup khi thành công */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10; opacity: 0; pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+        .modal-box {
+            background: #1a1a22;
+            border: 2px solid #ffaa00;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
+            box-shadow: 0 0 30px rgba(255, 170, 0, 0.3);
+            transform: scale(0.7);
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.open .modal-box { transform: scale(1); }
+
+        .modal-box h3 { color: #00ffcc; font-size: 22px; margin-bottom: 12px; }
+        .modal-box p { color: #cccccc; font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
+        .btn-close {
+            background: #ffaa00; color: #000; border: none; padding: 10px 25px;
+            font-weight: bold; border-radius: 5px; cursor: pointer; text-transform: uppercase;
+        }
+
+        .footer-note { margin-top: 20px; font-size: 12px; color: #555; }
+    </style>
+</head>
+<body>
+
+    <div class="giveaway-container">
+        <h1 class="header-title">UID FF KIM CUONG FREE</h1>
+        <p class="subtitle">Nhập UID nhận gói quà thưởng</p>
+
+        <div class="form-area">
+            <div class="input-group">
+                <div class="label-wrapper">
+                    <label for="player-uid">ID Người Chơi (UID)</label>
+                    <span id="game-name" class="game-name-display"></span>
+                </div>
+                <input type="number" id="player-uid" placeholder="Nhập ID trong game của bạn..." required>
+            </div>
+
+            <div class="input-group">
+                <label for="diamond-pack">Chọn Gói Nhận</label>
+                <select id="diamond-pack">
+                    <option value="25">Gói 25 KC</option>
+                    <option value="51">Gói 51 KC</option>
+                    <option value="110">Gói 113 KC</option>
+                    <option value="283">Gói 283 KC</option>
+                    <option value="566">Gói 566 KC</option>
+                    <option value="1132">Gói 1.132 KC</option>
+                    <option value="2830">Gói 2.830 KC</option>
+                    <option value="5750">Gói 5.750 KC</option>
+                    <option value="11500">Gói 11.500 KC</option>
+                </select>
+            </div>
+
+            <button class="btn-claim" id="btn-submit">Tiến Hành Nhận</button>
+        </div>
+
+        <div class="live-claims-box">
+            <div class="ticker-wrapper">
+                <div class="ticker-item">Người chơi <span>ID 52847***</span> vừa nhận thành công 580 KC</div>
+                <div class="ticker-item">Người chơi <span>ID 98492***</span> vừa nhận thành công 3.050 KC</div>
+                <div class="ticker-item">Người chơi <span>ID 41048***</span> vừa nhận thành công 110 KC</div>
+                <div class="ticker-item">Người chơi <span>ID 29375***</span> vừa nhận thành công 1.190 KC</div>
+            </div>
+        </div>
+
+        <div class="footer-note"><p>Kết nối an toàn & bảo mật</p></div>
+    </div>
+
+    <div class="modal-overlay" id="modal-notice">
+        <div class="modal-box">
+            <h3>Đăng Ký Thành Công!</h3>
+            <p>Hệ thống đã ghi nhận gói quà yêu cầu. Kim cương hỗ trợ sẽ được kiểm duyệt và chuyển vào tủ đồ của bạn trong vòng 120h.</p>
+            <button class="btn-close" id="btn-close-modal">Xác Nhận</button>
+        </div>
+    </div>
+
+    <script>
+        const uidInput = document.getElementById('player-uid');
+        const gameNameLabel = document.getElementById('game-name');
+        const btnSubmit = document.getElementById('btn-submit');
+        const modal = document.getElementById('modal-notice');
+        const btnCloseModal = document.getElementById('btn-close-modal');
+
+        // Lắng nghe hành vi nhập UID của game thủ
+        uidInput.addEventListener('input', function() {
+            const uidValue = this.value.trim();
+            
+            // Độ dài UID Free Fire thực tế thường từ 8 đến 11 ký tự số
+            if (uidValue.length >= 8 && uidValue.length <= 11) {
+                gameNameLabel.innerText = "Đang quét...";
+                gameNameLabel.style.color = "#ffaa00";
+                gameNameLabel.classList.add('active');
+
+                // Gọi trực tiếp đến cổng API của Server Node.js cục bộ
+                fetch(`http://localhost:3000/api/check-real-uid?uid=${uidValue}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.name) {
+                            // Nếu quét thấy tên thật từ server Garena trả về
+                            gameNameLabel.innerText = "Tên: " + data.name;
+                            gameNameLabel.style.color = "#00ffcc";
+                        } else if (data.error) {
+                            // Nếu máy chủ Garena không tìm thấy UID này
+                            gameNameLabel.innerText = "Không tồn tại!";
+                            gameNameLabel.style.color = "#ff3333";
+                        }
+                    })
+                    .catch(() => {
+                        // Trường hợp bạn quên chưa bật file server.js ở terminal
+                        gameNameLabel.innerText = "Lỗi kết nối Server";
+                        gameNameLabel.style.color = "#ff3333";
+                    });
+            } else {
+                gameNameLabel.classList.remove('active');
+            }
+        });
+
+        // Xử lý sự kiện nhấn nút nhận
+        btnSubmit.addEventListener('click', function() {
+            if(uidInput.value.trim().length < 8) {
+                alert("Vui lòng nhập chính xác UID trước khi tiến hành!");
+                return;
+            }
+            modal.classList.add('open');
+        });
+
+        btnCloseModal.addEventListener('click', function() {
+            modal.classList.remove('open');
+        });
+    </script>
+</body>
+</html>
